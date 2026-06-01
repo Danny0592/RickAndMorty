@@ -1,0 +1,90 @@
+disabled_rules:
+  - trailing_whitespace
+  - orphaned_doc_comment
+  - nesting
+  - comment_spacing
+  - closure_body_length
+  - multiple_closures_with_trailing_closure
+  - force_unwrapping
+  - implicit_optional_initialization
+  - static_over_final_class
+  - implicit_getter
+  - convenience_type
+  - unneeded_parentheses_in_closure_argument
+
+opt_in_rules:
+  - empty_count
+  - private_outlet
+  - redundant_nil_coalescing
+  - convenience_type
+  - pattern_matching_keywords
+  - strict_fileprivate
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+
+analyzer_rules:
+  - unused_import
+  - unused_declaration
+
+included:
+  - RickAndMorty
+  - RickAndMortyTests
+  - RickAndMortyUITests
+
+excluded:
+  - .build
+  - DerivedData
+
+file_length:
+  warning: 500
+  error: 800
+
+type_body_length:
+  warning: 400
+  error: 600
+
+function_body_length:
+  warning: 80
+  error: 120
+
+line_length:
+  warning: 200
+  error: 300
+  ignores_comments: true
+  ignores_urls: true
+  ignores_function_declarations: true
+
+cyclomatic_complexity:
+  warning: 15
+  error: 25
+
+identifier_name:
+  min_length: 2
+  max_length: 60
+  excluded:
+    - id
+
+type_name:
+  min_length: 3
+  max_length: 60
+
+large_tuple:
+  warning: 4
+  error: 5
+
+custom_rules:
+  print_log:
+    name: "print_log"
+    regex: "(^\\s*print\\()"
+    match_kinds:
+      - identifier
+    message: "Usa RegistradorEstructurado en lugar de print()."
+    severity: warning
+
+  debug_breakpoint:
+    name: "debug_breakpoint"
+    regex: "^(.*)(assume|assert|precondition)\\("
+    match_kinds:
+      - keyword
+    message: "Evita usar assert/assume/precondition en código de producción."
+    severity: warning
